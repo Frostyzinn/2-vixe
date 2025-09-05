@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Que Sorte a Nossa: Um Romance Abençoado</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;700&family=Dancing+Script:wght@700&display=swap');
+        
+        :root {
+            --neutral-green: #2F4F4F; /* Verde floresta/musgo neutro */
+            --golden-glow: #FFD700; /* Dourado brilhante */
+            --soft-peach: #FFDAB9; /* Pêssego suave para contraste */
+            --sky-blue: #87CEEB; /* Azul céu para um toque de leveza */
+            --stardust-light: #F8F8F8; /* Quase branco para texto */
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--neutral-green); /* Nova cor de fundo verde */
+            color: var(--stardust-light);
+            overflow-x: hidden;
+            position: relative; /* Para as partículas flutuantes e o efeito de névoa */
+            min-height: 100vh; /* Garante que o body ocupe a altura total para o efeito de fundo */
+        }
+
+        /* Efeito de fundo dinâmico (névoa/ondas) */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%), /* Dourado sutil */
+                radial-gradient(circle at 80% 20%, rgba(135, 206, 235, 0.1) 0%, transparent 50%), /* Azul sutil */
+                linear-gradient(45deg, rgba(47, 79, 79, 0.8) 0%, rgba(47, 79, 79, 0.5) 100%); /* Base do verde */
+            background-size: 150% 150%; /* Para permitir o movimento */
+            animation: backgroundPan 30s linear infinite alternate; /* Animação de movimento */
+            z-index: -2; /* Abaixo das estrelas e partículas */
+        }
+
+        @keyframes backgroundPan {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        /* Estrelas cintilantes (mantido) */
+        body {
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: twinkle 10s infinite alternate;
+            z-index: -1; /* Acima da névoa, abaixo do conteúdo */
+        }
+        
+        @keyframes twinkle {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+
+        /* Partículas flutuantes (estrelas e flores) */
+        .floating-particle {
+            position: absolute;
+            font-size: 1.2rem; /* Tamanho base */
+            opacity: 0;
+            animation: floatAndRotate 15s infinite ease-in-out;
+            pointer-events: none; /* Para não interferir com cliques */
+            z-index: 0; /* Entre o fundo e o conteúdo */
+        }
+
+        .floating-particle.star {
+            color: var(--golden-glow);
+            text-shadow: 0 0 5px rgba(255,215,0,0.5);
+        }
+
+        .floating-particle.flower {
+            color: var(--soft-peach);
+            text-shadow: 0 0 3px rgba(255,218,185,0.5);
+        }
+
+        @keyframes floatAndRotate {
+            0% { transform: translate(0, 0) rotate(0deg) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; }
+            50% { transform: translate(calc(var(--x-offset) * 1px), calc(var(--y-offset) * 1px)) rotate(var(--rotate-deg)) scale(1.2); opacity: 0.5; }
+            80% { opacity: 0.2; }
+            100% { transform: translate(calc(var(--x-offset) * 2px), calc(var(--y-offset) * 2px)) rotate(calc(var(--rotate-deg) * 2)) scale(0.8); opacity: 0; }
+        }
+        
+        /* Header cósmico */
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .cosmic-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(47, 79, 79, 0.8), rgba(135, 206, 235, 0.3)); /* Cores do overlay ajustadas */
+            z-index: 1;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            margin: 0;
+            color: var(--golden-glow);
+            text-shadow: 0 0 15px var(--soft-peach), 0 0 25px var(--golden-glow); /* Brilho mais intenso */
+            z-index: 2;
+            position: relative;
+            animation: pulse 3s infinite alternate, glow 2s infinite alternate; /* Adicionado glow */
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 15px var(--soft-peach), 0 0 25px var(--golden-glow); }
+            100% { text-shadow: 0 0 20px var(--soft-peach), 0 0 35px var(--golden-glow); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            z-index: 2;
+            position: relative;
+            max-width: 70%;
+        }
+
+        .quote-container {
+            margin-top: 2rem;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--soft-peach); /* Cor ajustada */
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+            z-index: 2;
+            position: relative;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+        
+        /* Coração cósmico */
+        .cosmic-heart {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--soft-peach) 0%, var(--sky-blue) 70%, transparent 80%); /* Cores ajustadas */
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 75%;
+            transform: translate(-50%, -50%);
+            filter: blur(5px);
+            animation: float 7s infinite ease-in-out;
+            z-index: 0;
+        }
+        
+        .cosmic-heart:nth-child(2) {
+            left: 25%;
+            top: 70%;
+            animation-delay: 2s;
+            background: radial-gradient(circle, var(--sky-blue) 0%, var(--golden-glow) 70%, transparent 80%); /* Cores ajustadas */
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -55%) scale(1.1); }
+        }
+        
+        /* Navegação cósmica */
+        nav {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1.5rem;
+            z-index: 100;
+            background: rgba(47, 79, 79, 0.7); /* Cor ajustada */
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        nav a {
+            color: var(--stardust-light);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--golden-glow);
+            background: rgba(255, 215, 0, 0.2);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--golden-glow);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 50%;
+        }
+        
+        /* Seções conteúdo */
+        section {
+            padding: 5rem 2rem;
+            min-height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--golden-glow);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--golden-glow), transparent);
+        }
+        
+        /* Player de música */
+        .music-player {
+            background: rgba(47, 79, 79, 0.5); /* Cor ajustada */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .music-player:hover {
+            transform: translateY(-5px);
+        }
+        
+        .song-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .song-cover {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            margin-right: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .song-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--golden-glow);
+        }
+        
+        .song-artist {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--stardust-light);
+            margin: 0.3rem 0 0;
+            font-weight: 300;
+        }
+        
+        .audio-player {
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .lyrics-excerpt {
+            margin-top: 2rem;
+            font-style: italic;
+            line-height: 1.6;
+            padding: 1.5rem;
+            background: rgba(255, 218, 185, 0.1); /* Usando soft-peach */
+            border-left: 3px solid var(--soft-peach);
+            border-radius: 0 10px 10px 0;
+        }
+        
+        /* Seção de poesia */
+        .poetry-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .poem-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .poem-card:hover {
+            transform: translateY(-5px);
+            background: rgba(135, 206, 235, 0.1); /* Usando sky-blue */
+            box-shadow: 0 10px 25px rgba(135, 206, 235, 0.2);
+        }
+        
+        .poem-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--golden-glow);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .poem-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50%;
+            height: 1px;
+            background: var(--golden-glow);
+        }
+        
+        .poem-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        /* Galeria cósmica */
+        .gallery-container {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(135, 206, 235, 0.4); /* Usando sky-blue */
+            z-index: 10;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .add-photo {
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .add-photo::before {
+            content: '+';
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .add-photo:hover {
+            border-color: var(--golden-glow);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        /* Efeitos cósmicos */
+        .shooting-star {
+            position: fixed;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--golden-glow));
+            transform-origin: left center;
+            animation: shooting 15s linear infinite;
+            opacity: 0;
+            z-index: -1;
+        }
+        
+        @keyframes shooting {
+            0% { transform: translateX(0) translateY(0); opacity: 1; }
+            70% { transform: translateX(100vw) translateY(100vh); opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(47, 79, 79, 0.7); /* Cor ajustada */
+            position: relative;
+        }
+        
+        .cosmic-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--golden-glow);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-text {
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Botão de Compartilhamento */
+        .share-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--golden-glow);
+            color: var(--neutral-green); /* Cor do texto ajustada */
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .share-button:hover {
+            background-color: var(--soft-peach); /* Cor ajustada */
+            color: var(--neutral-green); /* Cor do texto ajustada */
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Contador de Dias */
+        .days-together {
+            text-align: center;
+            margin-top: 3rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--sky-blue); /* Cor ajustada */
+            font-size: 1.8rem;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        .days-together span {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--golden-glow);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+                max-width: 90%;
+            }
+
+            .quote-container {
+                font-size: 1.4rem;
+            }
+            
+            nav {
+                padding: 0.8rem 1.5rem;
+                gap: 1rem;
+            }
+            
+            section {
+                padding: 3rem 1rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .days-together {
+                font-size: 1.4rem;
+            }
+            .days-together span {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho cósmico -->
+    <header>
+        <div class="cosmic-overlay"></div>
+        <div class="cosmic-heart"></div>
+        <div class="cosmic-heart"></div>
+        
+        <h1>Que Sorte a Nossa</h1>
+        <p class="subtitle">O destino nos uniu, e a sorte nos abençoou</p>
+        <div class="quote-container">
+            "A sorte não existe. Aquilo a que chamas sorte é o resultado de muito trabalho e dedicação." <br> - Yan Emanuel.
+        </div>
+        
+        <!-- Estrelas cadentes -->
+        <div class="shooting-star" style="top: 20%; left: 10%; animation-delay: 2s;"></div>
+        <div class="shooting-star" style="top: 30%; left: 30%; animation-delay: 7s;"></div>
+        <div class="shooting-star" style="top: 40%; left: 50%; animation-delay: 12s;"></div>
+    </header>
+    
+    <!-- Navegação fixa -->
+    <nav>
+        <a href="#musica">Música</a>
+        <a href="#poesia">Poesia</a>
+        <a href="#memorias">Memórias</a>
+    </nav>
+    
+    <!-- Seção Musica -->
+    <section id="musica">
+        <h2>Que Sorte a Nossa</h2>
+        
+        <div class="music-player">
+            <div class="song-info">
+                <img src="vida.jpeg" alt="Capa do álbum Que Sorte a Nossa com fundo dourado e verde" class="song-cover">
+                <div>
+                    <h3 class="song-title">Que Sorte a Nossa</h3>
+                    <p class="song-artist">Matheus & Kauan</p>
+                </div>
+            </div>
+            
+            <audio controls class="audio-player">
+                <source src="Matheus & Kauan - Que Sorte A Nossa.mp3" type="audio/mpeg">
+                Seu navegador não suporta o elemento de áudio.
+            </audio>
+            
+            <div class="lyrics-excerpt">
+                <p>"Que sorte a nossa, hein?<br>
+                Deu tudo certo, o amor bateu na porta<br>
+                E a gente abriu, que sorte a nossa<br>
+                De ter você pra me amar..."</p>
+                
+                <p>"...Que sorte a nossa, hein?<br>
+                De ter a vida inteira pra viver<br>
+                E a gente escolheu se encontrar<br>
+                Que sorte a nossa, que sorte a nossa..."</p>
+            </div>
+        </div>
+        
+        <div class="music-desc">
+            <p>Esta canção é a melodia perfeita para a nossa história. Cada verso ecoa a gratidão que sinto por ter você ao meu lado. É a trilha sonora dos nossos encontros, das nossas risadas e da certeza de que fomos feitos um para o outro.</p>
+            
+            <p>Escolhi "Que Sorte a Nossa" porque ela resume o que sinto: a imensa sorte de ter encontrado alguém tão especial, que transformou minha vida em um conto de fadas real. É a celebração do nosso amor, um presente do destino.</p>
+        </div>
+    </section>
+    
+    <!-- Seção Poesia -->
+    <section id="poesia">
+        <h2>Poemas da Nossa Sorte</h2>
+        
+        <div class="poetry-section">
+            <div class="poem-card">
+                <h3 class="poem-title">Que Sorte a Nossa</h3>
+                <div class="poem-content">
+                    <p>No emaranhado do acaso,<br>
+                    Um fio de ouro nos uniu.<br>
+                    Que sorte a nossa, um abraço,<br>
+                    Onde o amor floresceu e fluiu.</p>
+                    
+                    <p>Caminhos que se cruzaram,<br>
+                    Estrelas que se alinharam.<br>
+                    Nossos corações se encontraram,<br>
+                    E para sempre se amarraram.</p>
+                    
+                    <p>É a melodia que embala,<br>
+                    A certeza que nos guia.<br>
+                    Nossa sorte é uma aquarela,<br>
+                    Pintando cada novo dia.</p>
+                </div>
+            </div>
+            
+            <div class="poem-card">
+                <h3 class="poem-title">Exagerado (Inspiração Cazuza)</h3>
+                <div class="poem-content">
+                    <p>Eu te amo, um amor sem medida,<br>
+                    Exagerado, talvez, mas real.<br>
+                    Minha paixão, a mais sentida,<br>
+                    Um sentimento que não tem igual.</p>
+                    
+                    <p>Por você, eu grito aos ventos,<br>
+                    Canto aos céus, sem pudor.<br>
+                    São mil e um sentimentos,<br>
+                    Nesse meu imenso amor.</p>
+                    
+                    <p>Não me canso de te querer,<br>
+                    De te amar, de te adorar.<br>
+                    É um prazer te pertencer,<br>
+                    E em teus braços me encontrar.</p>
+                </div>
+            </div>
+            
+            <div class="poem-card">
+                <h3 class="poem-title">Romântico (Inspiração Henrique & Juliano)</h3>
+                <div class="poem-content">
+                    <p>Sou romântico, confesso,<br>
+                    Com flores, versos e canções.<br>
+                    Pra te ter, eu faço o que for preciso,<br>
+                    Pra conquistar teus corações.</p>
+                    
+                    <p>Em cada gesto, um carinho,<br>
+                    Em cada olhar, uma paixão.<br>
+                    Nosso amor é um caminho,<br>
+                    Que segue a mesma direção.</p>
+                    
+                    <p>Não importa o que digam,<br>
+                    Nosso amor é a verdade.<br>
+                    Que a felicidade nos siga,<br>
+                    Por toda a eternidade.</p>
+                </div>
+            </div>
+
+            <div class="poem-card">
+                <h3 class="poem-title">Ponto de Exclamação (Inspiração Matheus & Kauan)</h3>
+                <div class="poem-content">
+                    <p>Você chegou, e tudo mudou,<br>
+                    Um ponto de exclamação na vida.<br>
+                    Meu mundo se iluminou,<br>
+                    Com a sua chegada, querida.</p>
+                    
+                    <p>Não há mais vírgulas, nem pausas,<br>
+                    Só a intensidade do nosso querer.<br>
+                    Nossas almas, sem causas,<br>
+                    Se uniram para florescer.</p>
+                    
+                    <p>É um grito de alegria,<
+                    A certeza de que é pra valer.<br>
+                    Nossa história, a cada dia,<br>
+                    Um novo ponto de exclamação a escrever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Seção de Fotos -->
+    <section id="memorias">
+        <h2>Nosso Álbum de Sorte</h2>
+        
+        <div class="gallery-container">
+            <p>Cada foto é um pedacinho da nossa sorte, um registro dos momentos que nos fizeram sorrir e que construíram a nossa história. Aqui estão algumas das nossas memórias mais preciosas, que celebram a alegria de ter você na minha vida.</p>
+            
+            <div class="gallery-grid" id="photoGallery">
+                <div class="gallery-item">
+                    <img src="mundo.jpeg"alt = "Casal olhando para o pôr do sol na praia, silhuetas em contra luz, céu em tons de laranja e rosa">
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="minha princesa.jpeg" alt="Dois cafés em mesa de madeira rústica com livros abertos, ambiente acolhedor de cafeteria">
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="minha vida.jpeg" alt="Mãos entrelaçadas mostrando alianças semelhantes, fundo desfocado de natureza">
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="assim.jpeg" alt="Casamento com vestido branco longo e terno escuro, cercados por luzes e confete">
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="te amo meu amor.jpeg" alt="Autorretrato divertido de casal fazendo caretas para o espelho">
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="helo.jpeg" alt="Viagem em montanhas com vista panorâmica, casal abraçado contra o vento">
+                </div>
+                
+                <div class="gallery-item add-photo" id="addPhotoBtn">
+                    <span>Adicionar nossa foto</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="days-together">
+            Estamos juntos há <span id="daysCounter">60</span> dias!
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#" class="share-button" id="shareButton">Compartilhar nossa sorte!</a>
+        </div>
+    </section>
+    
+    <!-- Rodapé -->
+    <footer>
+        <div class="cosmic-signature">Nossa sorte, para sempre</div>
+        <p class="footer-text">Este espaço foi criado para celebrar a nossa sorte, o nosso amor e cada momento que compartilhamos. Você é a minha maior bênção, e sou grato por cada dia ao seu lado. Que a nossa história continue sendo um exemplo de sorte e felicidade. Ass: Yan Emanuel Soares Fortes</p>
+    </footer>
+    
+    <script>
+        // Efeito de estrelas cadentes aleatórias
+        function createShootingStars() {
+            for(let i = 0; i < 5; i++) {
+                const star = document.createElement('div');
+                star.className = 'shooting-star';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 15 + 's';
+                document.body.appendChild(star);
+            }
+            
+            setTimeout(createShootingStars, 15000); // Novas estrelas a cada 15s
+        }
+
+        // Partículas flutuantes (estrelas e flores)
+        function createFloatingParticles() {
+            const numParticles = 30; // Mais partículas para um efeito mais denso
+            const particleTypes = ['⭐', '🌸', '✨', '🌼', '💫']; // Caracteres Unicode para estrelas e flores
+
+            for (let i = 0; i < numParticles; i++) {
+                const particle = document.createElement('span'); // Usar span para texto
+                particle.className = 'floating-particle';
+                
+                // Escolhe um tipo de partícula aleatoriamente
+                const type = particleTypes[Math.floor(Math.random() * particleTypes.length)];
+                particle.textContent = type;
+
+                // Adiciona classes para estilização específica
+                if (type === '⭐' || type === '✨' || type === '💫') {
+                    particle.classList.add('star');
+                } else {
+                    particle.classList.add('flower');
+                }
+
+                const size = Math.random() * 1.5 + 0.8; // Tamanho entre 0.8rem e 2.3rem
+                particle.style.fontSize = size + 'rem';
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                particle.style.animationDelay = Math.random() * 15 + 's'; // Atraso para animação
+
+                // Variáveis CSS para animação de flutuação e rotação
+                particle.style.setProperty('--x-offset', (Math.random() - 0.5) * 200); // -100 a 100px
+                particle.style.setProperty('--y-offset', (Math.random() - 0.5) * 200); // -100 a 100px
+                particle.style.setProperty('--rotate-deg', Math.random() * 720 - 360 + 'deg'); // -360 a 360 graus
+
+                document.body.appendChild(particle);
+            }
+        }
+        
+        // Galeria de fotos
+        document.getElementById('addPhotoBtn').addEventListener('click', function() {
+            const photoInput = document.createElement('input');
+            photoInput.type = 'file';
+            photoInput.accept = 'image/*';
+            photoInput.style.display = 'none';
+            
+            photoInput.addEventListener('change', function(e) {
+                if(e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(event) {
+                        const newPhoto = document.createElement('div');
+                        newPhoto.className = 'gallery-item';
+                        
+                        const img = document.createElement('img');
+                        img.src = event.target.result;
+                        img.alt = "Nova foto do nosso álbum de sorte";
+                        
+                        newPhoto.appendChild(img);
+                        
+                        const gallery = document.getElementById('photoGallery');
+                        gallery.insertBefore(newPhoto, gallery.lastElementChild);
+                    }
+                    
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+            
+            document.body.appendChild(photoInput);
+            photoInput.click();
+            document.body.removeChild(photoInput);
+        });
+        
+        // Efeito parallax no header
+        window.addEventListener('scroll', function() {
+            const scrollValue = window.scrollY;
+            const header = document.querySelector('header');
+            header.style.backgroundPositionY = scrollValue * 0.5 + 'px';
+        });
+
+        // Contador de Dias Juntos
+        function calculateDaysTogether() {
+            // Defina a data de início do relacionamento (Ano, Mês-1, Dia)
+            const startDate = new Date(2023, 0, 1); // Exemplo: 1º de Janeiro de 2023
+            const today = new Date();
+            const diffTime = Math.abs(today - startDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+            document.getElementById('daysCounter').textContent = diffDays;
+        }
+
+        // Botão de Compartilhamento
+        document.getElementById('shareButton').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (navigator.share) {
+                navigator.share({
+                    title: document.title,
+                    text: 'Descubra a nossa história de sorte e amor!',
+                    url: window.location.href
+                }).then(() => {
+                    console.log('Conteúdo compartilhado com sucesso!');
+                }).catch((error) => {
+                    console.error('Erro ao compartilhar:', error);
+                });
+            } else {
+                alert('A função de compartilhamento não é suportada neste navegador. Você pode copiar o link: ' + window.location.href);
+            }
+        });
+        
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', function() {
+            createShootingStars();
+            createFloatingParticles(); // Chamar a função para criar partículas flutuantes
+            calculateDaysTogether(); // Chamar o contador de dias
+            
+            // Esconde a navegação quando não estiver no topo
+            let lastScroll = 0;
+            const nav = document.querySelector('nav');
+            
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset;
+                
+                if (currentScroll <= 0) {
+                    nav.style.transform = 'translateX(-50%) translateY(0)';
+                    return;
+                }
+                
+                if (currentScroll > lastScroll) {
+                    nav.style.transform = 'translateX(-50%) translateY(100px)';
+                } else {
+                    nav.style.transform = 'translateX(-50%) translateY(0)';
+                }
+                
+                lastScroll = currentScroll;
+            });
+        });
+    </script>
+</body>
+</html>

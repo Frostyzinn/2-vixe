@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Nosso Dia! - Uma Canção de Amor</title>
+
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <h1>Nosso Dia!</h1>
+            <p class="subtitle">Uma Canção de Amor</p>
+        </div>
+        <div>
+            <h2>Curti a experiência meu amor</h2>
+            <audio controls>
+                <source src="Djavan - Samurai (Áudio Oficial) ft. Stevie Wonder.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+        <div class="scroll-down">↓</div>
+    </header>
+    
+    <!-- Poem Section -->
+    <section class="poem-section">
+        <div class="container">
+            <div class="poem-container">
+                <div>
+                    <img src="WhatsApp Image 2025-08-05 at 16.18.11.jpeg" alt="Poetic image of a samurai sword and cherry blossoms representing the duality of strength and delicacy in love" class="poem-image" />
+                </div>
+                <div class="poem-text">
+                    <p>Como um samurai em seu castelo,<br>
+                    guardo teu nome como se fosse um segredo.</p>
+                    
+                    <p>Nosso amor é feito daquelas coisas<br>
+                    que não se contam, que não se mostram,<br>
+                    que se guardam <span class="highlight">a sete chaves</span>.</p>
+                    
+                    <p>Eu poderia ter escolhido mil caminhos,<br>
+                    mas escolhi te amar em silêncio,<br>
+                    com a delicadeza de quem sabe<br>
+                    que algumas coisas são mais belas<br>
+                    quando mantidas entre nós.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Lyric Section -->
+    <section class="lyric-section">
+        <div class="container lyric-container">
+            <h2>Trechos da Canção</h2>
+            <p class="lyric">"Quero ser o seu samurai, seu cavaleiro, o seu escudo<br>
+            Eu que fui tantas vezes ferido, hoje lutei e sei que vivi"</p>
+            
+            <p class="lyric">"Se eu cair, eu caio em pé<br>
+            Se eu morrer, eu morro de amor"</p>
+            
+            <p class="lyric">"Você que veio prá ficar, hoje o sol vai raiar<br>
+            Novos tempos virão, outros dias renascerão"</p>
+        </div>
+    </section>
+    
+    <!-- Couple Section -->
+    <section class="couple-section">
+        <div class="container">
+            <h2>Amor em Harmonia</h2>
+            <p>A dança entre dois corações que se entendem sem palavras,<br>
+            como na letra de Djavan que nos inspira.</p>
+            
+            <div class="couple-images">
+                <img src="WhatsApp Image 2025-08-05 at 16.03.24.jpeg" alt="Romantic couple silhouette against sunset, embracing tenderly with golden light surrounding them" class="couple-image" />
+                <img src="WhatsApp Image 2025-08-05 at 16.03.23 (1).jpeg" alt="Close-up of intertwined hands showing connection and intimacy" class="couple-image" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Button Section (New) -->
+    <section class="button-section">
+        <div class="container button-container">
+            <a href="index1.html" class="botao">Proximo mês</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Inspirado na música em qual meu amor adora!<br>
+            Criado com <span class="heart">♥</span> para celebrar o nosso primeiro mes</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelector('.scroll-down').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollBy({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Animate elements when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.poem-text p, .lyric, .couple-image').forEach(el => {
+            observer.observe(el);
+            el.style.opacity = '0';
+            el.style.transition = 'opacity 1s ease';
+        });
+        
+        // Trigger animations when elements are about to be visible
+        document.addEventListener('scroll', function() {
+            const poemTexts = document.querySelectorAll('.poem-text p');
+            const lyrics = document.querySelectorAll('.lyric');
+            const coupleImages = document.querySelectorAll('.couple-image');
+            
+            animateOnScroll(poemTexts);
+            animateOnScroll(lyrics);
+            animateOnScroll(coupleImages);
+        });
+        
+        function animateOnScroll(elements) {
+            elements.forEach((el, index) => {
+                const elPosition = el.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elPosition < screenPosition) {
+                    setTimeout(() => {
+                        el.style.opacity = '1';
+                    }, index * 200);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
